@@ -133,7 +133,9 @@ class Cron implements CronInterface
                 throw new InvalidArgumentException("Invalid cron increment: ".$expression);
             }
 
-            return $needle >= $base && ($needle - $base) % $increment === 0;
+            return $needle <= $maxValue
+                && $needle >= $base
+                && ($needle - $base) % $increment === 0;
         }//end if
 
         // RANGES (1-5)
