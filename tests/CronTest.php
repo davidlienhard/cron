@@ -117,6 +117,15 @@ class CronTest extends TestCase
     }
 
     /** @covers \DavidLienhard\Cron\Cron */
+    public function testWildcardMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['minute' => '*'],
+            '2026-12-06 12:37:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
     public function testDayOfWeekBoundaryMatches(): void
     {
         $this->assertTrue(Cron::isDue(

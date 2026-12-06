@@ -107,6 +107,11 @@ class Cron implements CronInterface
         $hasIncrements = strpos($expression, "/") !== false;
         $hasList = strpos($expression, ",") !== false;
 
+        // WILDCARD (*)
+        if ($expression === "*") {
+            return true;
+        }
+
         // INCREMENTS (*/5)
         if ($hasIncrements) {
             $parts = explode("/", $expression);
