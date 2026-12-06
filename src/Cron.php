@@ -28,7 +28,14 @@ class Cron implements CronInterface
      *
      * @author          David Lienhard <github@lienhard.win>
      * @copyright       David Lienhard
-     * @param           array           $data           the Cron expression to be checked
+     * @param           array{
+     *                      minute?: string,
+     *                      hour?: string,
+     *                      day?: string,
+     *                      month?: string,
+     *                      year?: string,
+     *                      dayOfWeek?: string
+     *                  }               $data           the Cron expression to be checked
      * @param           string          $date           an optional date
      * @throws          InvalidArgumentException        when the date cannot be parsed
      * @uses            Cron::isValid()
