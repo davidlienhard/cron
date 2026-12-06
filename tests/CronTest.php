@@ -99,6 +99,24 @@ class CronTest extends TestCase
     }
 
     /** @covers \DavidLienhard\Cron\Cron */
+    public function testMinuteStartBoundaryMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['minute' => '*/15'],
+            '2026-12-06 12:00:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testMinuteMaximumBoundaryMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['minute' => '*/15'],
+            '2026-12-06 12:45:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
     public function testDayOfWeekBoundaryMatches(): void
     {
         $this->assertTrue(Cron::isDue(
