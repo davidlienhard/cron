@@ -78,6 +78,8 @@ The following expression types are supported:
 
 The library supports one expression type per field. Combinations such as `1-5,10` are not supported.
 
+Malformed expressions throw an `InvalidArgumentException`.
+
 ## Interface
 
 `CronInterface` exposes the static `isDue()` method:

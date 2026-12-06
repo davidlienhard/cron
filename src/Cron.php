@@ -102,27 +102,31 @@ class Cron implements CronInterface
     {
         $needle = intval($needle);
 
-        $hasRange = strpos($expression, "-");
-        $hasIncrements = strpos($expression, "/");
-        $hasList = strpos($expression, ",");
-
-        // RANGES (1-5)
-        if ($hasRange) {
-            list($from, $to) = array_map("intVal", explode("-", $expression));
-            return ($needle >= $from && $needle <= $to);
-        }
+        $expression = trim($expression);
+        $hasRange = strpos($expression, "-") !== false;
+        $hasIncrements = strpos($expression, "/") !== false;
+        $hasList = strpos($expression, ",") !== false;
 
         // INCREMENTS (*/5)
         if ($hasIncrements) {
-            list($base, $increment) = array_map("trim", explode("/", $expression));
+            $parts = explode("/", $expression);
+            if (count($parts) !== 2) {
+                throw new InvalidArgumentException("Invalid cron increment: ".$expression);
+            }
+
+            list($base, $increment) = array_map("trim", $parts);
             $increment = intval($increment);
 
             if ($increment <= 0) {
-                return false;
+                throw new InvalidArgumentException("Invalid cron increment: ".$expression);
             }
 
             if ($base === "*") {
                 $base = 0;
+            } elseif (!ctype_digit($base)) {
+                throw new InvalidArgumentException("Invalid cron increment: ".$expression);
+            } else {
+                $base = intval($base);
             }
 
             if ($base > $maxValue) {
@@ -137,13 +141,39 @@ class Cron implements CronInterface
             return in_array($needle, $list, true);
         }//end if
 
+        // RANGES (1-5)
+        if ($hasRange) {
+            $parts = explode("-", $expression);
+            if (count($parts) !== 2 || !ctype_digit(trim($parts[0])) || !ctype_digit(trim($parts[1]))) {
+                throw new InvalidArgumentException("Invalid cron range: ".$expression);
+            }
+
+            list($from, $to) = array_map("intval", array_map("trim", $parts));
+            if ($from > $to) {
+                throw new InvalidArgumentException("Invalid cron range: ".$expression);
+            }
+
+            return ($needle >= $from && $needle <= $to);
+        }
+
         // LISTS (1,3,4)
         if ($hasList) {
-            $list = array_map("intVal", explode(",", $expression));
+            $list = array_map("trim", explode(",", $expression));
+            foreach ($list as $item) {
+                if ($item === "" || !ctype_digit($item)) {
+                    throw new InvalidArgumentException("Invalid cron list: ".$expression);
+                }
+            }
+
+            $list = array_map("intval", $list);
             return in_array($needle, $list, true);
         }
 
         // SIMPLE EXPRESSION (5)
+        if (!ctype_digit($expression)) {
+            throw new InvalidArgumentException("Invalid cron expression: ".$expression);
+        }
+
         return intval($expression) === $needle;
     }
 }
