@@ -115,7 +115,7 @@ class Cron implements CronInterface
             list($base, $increment) = array_map("trim", explode("/", $expression));
             $increment = intval($increment);
 
-            if ($increment === 0) {
+            if ($increment <= 0) {
                 return false;
             }
 

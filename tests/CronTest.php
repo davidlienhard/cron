@@ -15,4 +15,13 @@ class CronTest extends TestCase
         $this->assertInstanceOf(Cron::class, $cron);
         $this->assertInstanceOf(CronInterface::class, $cron);
     }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testNegativeIncrementIsNotDue(): void
+    {
+        $this->assertFalse(Cron::isDue(
+            ['minute' => '*/-5'],
+            '2026-12-06 12:30:00'
+        ));
+    }
 }
