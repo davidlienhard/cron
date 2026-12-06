@@ -11,6 +11,7 @@
 namespace DavidLienhard\Cron;
 
 use DavidLienhard\Cron\CronInterface;
+use InvalidArgumentException;
 
 /**
  * basic Cron-class
@@ -29,6 +30,7 @@ class Cron implements CronInterface
      * @copyright       David Lienhard
      * @param           array           $data           the Cron expression to be checked
      * @param           string          $date           an optional date
+     * @throws          InvalidArgumentException        when the date cannot be parsed
      * @uses            Cron::isValid()
      */
     public static function isDue(array $data, string $date = "now") : bool
@@ -37,7 +39,7 @@ class Cron implements CronInterface
         $time = strtotime($date);
 
         if ($time === false) {
-            $time = time();
+            throw new InvalidArgumentException("Invalid date: ".$date);
         }
 
         // MINUTES

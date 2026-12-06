@@ -27,6 +27,7 @@ interface CronInterface
      * @copyright       David Lienhard
      * @param           array           $data           the Cron expression to be checked
      * @param           string          $date           an optional date
+     * @throws          \InvalidArgumentException       when the date cannot be parsed
      * @uses            Cron::isValid()
      */
     public static function isDue(array $data, string $date = "now") : bool;
