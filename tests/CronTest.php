@@ -126,6 +126,122 @@ class CronTest extends TestCase
     }
 
     /** @covers \DavidLienhard\Cron\Cron */
+    public function testSimpleExpressionMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['minute' => '30'],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testSimpleExpressionDoesNotMatch(): void
+    {
+        $this->assertFalse(Cron::isDue(
+            ['minute' => '31'],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testRangeMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['hour' => '9-17'],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testRangeDoesNotMatch(): void
+    {
+        $this->assertFalse(Cron::isDue(
+            ['hour' => '9-17'],
+            '2026-12-06 18:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testListMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['minute' => '15,30,45'],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testListDoesNotMatch(): void
+    {
+        $this->assertFalse(Cron::isDue(
+            ['minute' => '15,30,45'],
+            '2026-12-06 12:29:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testIncrementMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['minute' => '5/10'],
+            '2026-12-06 12:25:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testIncrementDoesNotMatch(): void
+    {
+        $this->assertFalse(Cron::isDue(
+            ['minute' => '5/10'],
+            '2026-12-06 12:24:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testAllFieldsMustMatch(): void
+    {
+        $this->assertFalse(Cron::isDue(
+            [
+                'minute'    => '30',
+                'hour'      => '12',
+                'day'       => '6',
+                'month'     => '12',
+                'year'      => '2026',
+                'dayOfWeek' => '6',
+            ],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testEmptyFieldsAreIgnored(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            [
+                'minute' => '',
+                'hour'   => '   ',
+            ],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testAllFieldsMatch(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            [
+                'minute'    => '30',
+                'hour'      => '12',
+                'day'       => '6',
+                'month'     => '12',
+                'year'      => '2026',
+                'dayOfWeek' => '0',
+            ],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
     public function testDayOfWeekBoundaryMatches(): void
     {
         $this->assertTrue(Cron::isDue(
