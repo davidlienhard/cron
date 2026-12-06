@@ -3,7 +3,7 @@
     "license": ["MIT"],
     "description": "🐘 php library to check cron expressions",
     "keywords": [ "cron", "php", "library" ],
-    "type": "libary",
+    "type": "library",
     "homepage": "https://github.com/davidlienhard/cron/",
     "authors": [
         {
