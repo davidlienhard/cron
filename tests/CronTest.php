@@ -70,4 +70,40 @@ class CronTest extends TestCase
 
         Cron::isDue(['minute' => 'every'], '2026-12-06 12:30:00');
     }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testHourBoundaryMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['hour' => '*/23'],
+            '2026-12-06 23:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testDayBoundaryMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['day' => '*/31'],
+            '2026-12-31 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testMonthBoundaryMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['month' => '*/12'],
+            '2026-12-06 12:30:00'
+        ));
+    }
+
+    /** @covers \DavidLienhard\Cron\Cron */
+    public function testDayOfWeekBoundaryMatches(): void
+    {
+        $this->assertTrue(Cron::isDue(
+            ['dayOfWeek' => '6'],
+            '2026-12-12 12:30:00'
+        ));
+    }
 }

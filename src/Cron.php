@@ -44,14 +44,14 @@ class Cron implements CronInterface
 
         // MINUTES
         if (isset($data['minute']) && trim($data['minute']) !== "") {
-            if (!self::isValid($data['minute'], intval(date("i", $time)), 60)) {
+            if (!self::isValid($data['minute'], intval(date("i", $time)), 59)) {
                 $isDue = false;
             }
         }
 
         // HOURS
         if (isset($data['hour']) && trim($data['hour']) !== "") {
-            if (!self::isValid($data['hour'], intval(date("G", $time)), 60)) {
+            if (!self::isValid($data['hour'], intval(date("G", $time)), 23)) {
                 $isDue = false;
             }
         }
@@ -72,14 +72,14 @@ class Cron implements CronInterface
 
         // YEARS
         if (isset($data['year']) && trim($data['year']) !== "") {
-            if (!self::isValid($data['year'], intval(date("Y", $time)), 7)) {
+            if (!self::isValid($data['year'], intval(date("Y", $time)), 9999)) {
                 $isDue = false;
             }
         }
 
         // DAYS OF WEEK
         if (isset($data['dayOfWeek']) && trim($data['dayOfWeek']) !== "") {
-            if (!self::isValid($data['dayOfWeek'], intval(date("w", $time)), 7)) {
+            if (!self::isValid($data['dayOfWeek'], intval(date("w", $time)), 6)) {
                 $isDue = false;
             }
         }
@@ -130,15 +130,10 @@ class Cron implements CronInterface
             }
 
             if ($base > $maxValue) {
-                $base = $maxValue;
+                throw new InvalidArgumentException("Invalid cron increment: ".$expression);
             }
 
-            $list = [];
-            for ($i = $base; $i < $maxValue; $i += $increment) {
-                $list[] = $i;
-            }
-
-            return in_array($needle, $list, true);
+            return $needle >= $base && ($needle - $base) % $increment === 0;
         }//end if
 
         // RANGES (1-5)
