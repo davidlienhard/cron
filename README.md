@@ -48,7 +48,7 @@ $schedule = [
 $due = Cron::isDue($schedule, '2026-12-06 12:00:00');
 ```
 
-If the optional date is invalid, the library falls back to the current date and time.
+If the optional date cannot be parsed, `isDue()` throws an `InvalidArgumentException`.
 
 ## Schedule fields
 
